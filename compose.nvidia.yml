@@ -80,5 +80,4 @@ networks:
 
 volumes:
   ollama:
-    external: true
   mongodb_storage:

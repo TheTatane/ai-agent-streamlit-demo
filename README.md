@@ -139,13 +139,13 @@ docker compose -f compose.nvidia.yml down
 ```
 ## 💻 Technology
 
-| Technology | Description                                       | License    |
-|:----------:|---------------------------------------------------|:----------:|
-| Python     | A high-level programming language.                | MIT        |
-| Docker     | A platform for containerization.                  | Apache 2.0 |
-| MongoDB    | A NoSQL database.                                 | SSPL       |
-| Ollama     | A tool for running large language models locally. | MIT        |
-| Agno       | The unified stack for multi-agent systems.        | Apache 2.0 |
+| Technology | Description                                          | License    | Documentation                             |
+|:----------:|------------------------------------------------------|:----------:|:-----------------------------------------:|
+| Python     | A high-level programming language.                   | MIT        | [Docs](https://www.python.org/doc/)       |
+| Docker     | A platform for containerization.                     | Apache 2.0 | [Docs](https://docs.docker.com/reference/)|
+| MongoDB    | A document-oriented, operational database            | SSPL       | [Docs](https://www.mongodb.com/docs/)     |
+| Ollama     | A tool for running large language models locally.    | MIT        | [Docs](https://docs.ollama.com/)          |
+| Agno       | A unified stack for multi-agent systems.             | Apache 2.0 | [Docs](https://docs.agno.com/)            |
 
 
 ## 📂 Project structure
@@ -168,9 +168,7 @@ project/
 │   ├── app/
 │   │   ├── assets/
 │   │   │   └── image/
-│   │   │       ├── assistant.png
-│   │   │       ├── logo.png
-│   │   │       └── user.png
+│   │   │       └── logo.jpg
 │   │   ├── files/
 │   │   ├── pages/
 │   │   │   ├── chatbot.py

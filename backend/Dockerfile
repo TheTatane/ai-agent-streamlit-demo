@@ -8,9 +8,6 @@ RUN apt-get update && apt-get install -y \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Update to latest npm
-RUN npm install -g npm@latest
-
 # Copy and install your Python dependencies
 WORKDIR /app
 COPY . /app
