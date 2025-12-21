@@ -1,0 +1,29 @@
+ollama:
+  url: http://ollama:11434
+  llm:
+    - name: "ministral-3:8b" # Multimodal & Tools
+      keep_alive: "10m"
+      options:
+        temperature: 0.6
+        top_k: 50
+        top_p: 0.9
+        repeat_penalty: 1.1
+        num_ctx: 16384
+    - name: "ministral-3:8b" # Multimodal & Tools
+      keep_alive: "10m"
+      options:
+        temperature: 0.7
+        top_k: 60
+        top_p: 0.95
+        num_ctx: 8192
+        repeat_penalty: 1.2
+    - name: "devstral-small-2:24b" # Text Only & Tools
+      keep_alive: "10m"
+      options:
+        temperature: 0.3
+        top_k: 40
+        top_p: 0.8
+        num_ctx: 16384
+        repeat_penalty: 1.1
+mongo:
+  url: mongodb://mongodb:27017 #mongodb://localhost:27017

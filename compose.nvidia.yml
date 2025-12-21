@@ -1,0 +1,84 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_service
+    devices:
+      - "/dev/kfd"
+      - "/dev/dri"
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+              count: all
+    restart: unless-stopped
+    networks:
+      - chabotnet
+
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb_service
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_storage:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=admin
+    command: --noauth
+    networks:
+      - chabotnet
+
+  backend:
+    build: ./backend
+    container_name: backend_agentos
+    depends_on:
+      - ollama
+      - mongodb
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - MONGODB_URL=mongodb://mongodb:27017
+      - BACKEND_URL=http://backend:8000
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"
+    command:
+      ["fastapi", "run", "app/main.py", "--port", "8000", "--workers", "4"]
+    restart: unless-stopped
+    networks:
+      - chabotnet
+
+  frontend:
+    build: ./frontend
+    container_name: frontend_streamlit
+    depends_on:
+      - ollama
+      - mongodb
+      - backend
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+    command:
+      [
+        "streamlit",
+        "run",
+        "app/main.py",
+        "--server.port=8501",
+        "--server.address=0.0.0.0",
+        "--browser.gatherUsageStats=false",
+      ]
+    networks:
+      - chabotnet
+
+networks:
+  chabotnet:
+
+volumes:
+  ollama:
+    external: true
+  mongodb_storage:
