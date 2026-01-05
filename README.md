@@ -48,6 +48,7 @@ This project is intended for exploration and community sharing.
 
 ## 🔜 Soon
 
+- More MCPTools exemples
 - TTS (Text-to-Speech) Implementation
 - STT (Speech-to-Text) Implementation
 - Streaming AI Agent Responses

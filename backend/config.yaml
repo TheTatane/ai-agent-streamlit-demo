@@ -26,4 +26,4 @@ ollama:
         num_ctx: 16384
         repeat_penalty: 1.1
 mongo:
-  url: mongodb://mongodb:27017 #mongodb://localhost:27017
+  url: mongodb://mongodb:27017
