@@ -22,3 +22,6 @@ agent_os = AgentOS(
     agents=[agent, agent_tool, agent_code, agent_mcp],
 )
 app = agent_os.get_app()
+
+if __name__ == "__main__":
+    agent_os.serve(app="main:app", port=8000)

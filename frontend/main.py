@@ -3,11 +3,11 @@ import os
 import streamlit as st
 from utils.widget import clear_chat_history, dialogue_credit
 
-ICON_BLUE = os.path.join("app", "assets", "image", "logo.jpg")
+ICON_BLUE = os.path.join("assets", "image", "logo.jpg")
 
 
 def main():
-    st.logo(ICON_BLUE, size="large", icon_image=ICON_BLUE)
+    # st.logo(ICON_BLUE, size="large", icon_image=ICON_BLUE)
     with st.sidebar:
         # Section "settings"
         st.sidebar.header("⚙️ :blue[Parameters]")
@@ -22,16 +22,14 @@ def main():
         st.sidebar.markdown(
             "🇫🇷 [Mistral AI models](https://docs.mistral.ai/getting-started/models)"
         )
-        st.sidebar.markdown("🇪🇺 [EuroLLM models](https://allenai.org/language-models)")
+        st.sidebar.markdown("🇪🇺 [EuroLLM models](https://eurollm.io/)")
         st.sidebar.markdown("🇺🇸 [Allen AI models](https://allenai.org/language-models)")
 
         st.sidebar.button("Team credits", type="tertiary", on_click=dialogue_credit)
-    pages = {
-        "Apps": [
-            st.Page("pages/chatbot.py", title="Chatbot"),
-            st.Page("pages/pdf.py", title="Preview PDF"),
-        ],
-    }
+    pages = [
+        st.Page("pages/chatbot.py", title="Chatbot"),
+        st.Page("pages/pdf.py", title="Preview PDF"),
+    ]
 
     pg = st.navigation(pages)
     pg.run()

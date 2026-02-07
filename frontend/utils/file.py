@@ -16,9 +16,9 @@ def save_file(files: list):
     Returns:
     None
     """
-    os.makedirs("app/files", exist_ok=True)
+    os.makedirs("files", exist_ok=True)
     for i in files:
-        with open(f"app/files/{i.name}", "wb") as f:
+        with open(f"files/{i.name}", "wb") as f:
             f.write(i.getbuffer())
 
 

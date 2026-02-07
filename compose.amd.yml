@@ -40,8 +40,7 @@ services:
       - PYTHONUNBUFFERED=1
     ports:
       - "8000:8000"
-    command:
-      ["fastapi", "run", "app/main.py", "--port", "8000", "--workers", "4"]
+    command: ["fastapi", "run", "main.py", "--port", "8000", "--workers", "4"]
     restart: unless-stopped
     networks:
       - chabotnet
@@ -60,7 +59,7 @@ services:
       [
         "streamlit",
         "run",
-        "app/main.py",
+        "main.py",
         "--server.port=8501",
         "--server.address=0.0.0.0",
         "--browser.gatherUsageStats=false",
@@ -73,4 +72,5 @@ networks:
 
 volumes:
   ollama:
+    external: true
   mongodb_storage:

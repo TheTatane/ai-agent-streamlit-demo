@@ -3,7 +3,7 @@ from typing import Any, Dict, Tuple
 
 import yaml
 
-YAML_FILE = Path("/app/config.yaml")
+YAML_FILE = Path("config.yaml")
 """
 Load backend configuration from the config.yaml file.
 
