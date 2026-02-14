@@ -32,7 +32,7 @@ def get_config_ollama_llm(indice: int) -> Tuple[str, str, Dict[str, Any], str]:
     return name, keep_alive, options, url
 
 
-def get_config_mongo() -> str:
+def get_config_mongo() -> dict:
     """
     Retrieves the parameters mongodb from the config.yaml file.
 
@@ -40,3 +40,19 @@ def get_config_mongo() -> str:
         str: The MongoDB configuration parameters.
     """
     return config_data["mongo"]
+
+
+def get_db_collection_name(db_service: str, key: str) -> str:
+    dbs = config_data[db_service]["db"]
+    for item in dbs:
+        if item["name"] == key:
+            return item["collection"]
+    return ""
+
+
+def get_agent_config(key: str) -> dict:
+    dbs = config_data["agno"]["agent"]
+    for item in dbs:
+        if item["name"] == key:
+            return item
+    return {}
