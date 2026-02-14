@@ -1,15 +1,34 @@
+from typing import Tuple
+
 from agno.agent import Agent
 from agno.db.mongo import MongoDb
 from agno.models.ollama import Ollama
 from agno.tools.duckduckgo import DuckDuckGoTools
-from utils.param import get_config_mongo, get_config_ollama_llm
 
-MONGODB_URL = get_config_mongo()
-db_user = MongoDb(
-    db_url=MONGODB_URL["url"],
-    db_name="chatbot_local",
-    session_collection="user_session",
-)
+
+def agent_no_tools(db: MongoDb, LLM: Tuple, AGNO: dict):
+    agent = Agent(
+        id="chatbot-local-basic",
+        model=Ollama(id=LLM[0], keep_alive=LLM[1], options=LLM[2], host=LLM[3]),
+        description="You are an Agent who answers the questions asked by the user.",
+        instructions="""
+        1. Respond in English concisely.
+        2. If you don’t know the answer, search the internet using your tool.
+        3. And always give web sources if you use it to awser.
+        4. If one or more LaTeX formulas are generated in the response: Wrapping ALL of them in "$" or "$$" (the "$$" must be on their own lines).
+        """,
+        markdown=True,
+        db=db,
+        add_history_to_context=True,
+        num_history_runs=AGNO["MAX_HISTORY_MESSAGE"],
+        retries=AGNO["RETRIES"],
+        debug_mode=False,
+        telemetry=False,
+    )
+    return agent
+
+
+# def agent_with_tools():
 
 
 def agent_chatbot_tool():
