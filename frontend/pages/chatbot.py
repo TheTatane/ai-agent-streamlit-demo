@@ -28,7 +28,7 @@ if "disable_chat_input" not in st.session_state:
 
 # Map agents to option pills
 option_agent = {
-    None: "chatbot-local",
+    None: "chatbot-local-basic",
     0: "chatbot-local-tool",
     1: "chatbot-local-vibecode",
     2: "chatbot-local-mcp",

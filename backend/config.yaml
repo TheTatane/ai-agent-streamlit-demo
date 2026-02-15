@@ -1,5 +1,5 @@
 ollama:
-  url: http://localhost:11434
+  url: http://ollama:11434
   llm:
     - name: "granite4:1b-h-q8_0" # Multimodal & Tools
       keep_alive: "10m"
@@ -26,7 +26,7 @@ ollama:
         num_ctx: 16384
         repeat_penalty: 1.1
 mongo:
-  url: mongodb://localhost:27017
+  url: mongodb://mongodb:27017
   db:
     - name: "chatbot"
       collection: "chat_memory_session"
